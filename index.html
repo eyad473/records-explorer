@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0b4249">
+<title>مستكشف السجلات السريع</title>
+<style>
+:root{--bg:#eef3f3;--card:#fff;--ink:#10262b;--mut:#5d7479;--line:#d6e1e2;--pet:#0b4249;--pb:#0f5c63;--pt:#fff;--amb:#f4b73f;--ambs:#fff1cc;--red:#c2415a;--grn:#1f8a5b}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1719;--card:#11292d;--ink:#e6f1f1;--mut:#8fa8ac;--line:#24424a;--pet:#07272c;--pb:#37b3bd;--pt:#06222a;--ambs:#3b3112;--red:#ef6d86;--grn:#4cc58b}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pet);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+.w{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:700}#hs{font-size:12px;color:#a9cfd3}
+.sb{display:flex;gap:8px;margin:12px 0 8px}
+#q{flex:1;min-width:0;font:inherit;font-size:19px;padding:14px 16px;border:2px solid transparent;border-radius:14px;background:#fff;color:#10262b;outline:0}
+#q:focus{border-color:var(--amb)}
+.go{border:0;border-radius:14px;background:var(--amb);color:#2b1d00;font:inherit;font-weight:800;padding:0 22px;cursor:pointer}
+.fr{display:flex;gap:8px;align-items:center;font-size:12px;color:#a9cfd3;padding-bottom:8px}
+#fsel{font:inherit;font-size:12px;background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:5px 8px;max-width:60%}#fsel option{color:#000}
+nav{display:flex;gap:4px;overflow:auto}nav button{flex:none;background:0;border:0;border-bottom:3px solid transparent;color:#a9cfd3;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--amb)}
+main{max-width:980px;margin:14px auto;padding:0 12px 40px}.s{display:none}.s.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:12.5px}.rh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.pill{background:var(--ambs);border-radius:20px;padding:2px 10px;font-size:11.5px;white-space:nowrap}
+.r{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--pb);border-radius:12px;padding:12px;margin-bottom:9px}
+.r b{font-size:16px}dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0 0}
+.f{border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:0}.f dt{font-size:11px;color:var(--mut)}.f dd{margin:0;font-weight:600;word-break:break-word}
+.f.hit{background:var(--ambs);border-color:var(--amb)}
+button.b2,.b1{font:inherit;font-size:13px;border-radius:10px;padding:8px 13px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b1{background:var(--pb);color:var(--pt);border:0;font-weight:700}.dg{color:var(--red)}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.drop{display:block;border:2px dashed var(--pb);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;background:var(--card)}
+.drop.dr{background:var(--ambs)}.drop input{display:none}.drop b{font-size:17px}
+.pgb{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.pgb i{display:block;height:100%;width:0;background:var(--pb);transition:width .25s}
+.bar{display:grid;grid-template-columns:110px 1fr 38px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.bar i{height:7px;border-radius:7px;background:linear-gradient(to left,var(--grn) var(--p),var(--line) var(--p))}.bar em{font-style:normal;color:var(--mut)}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ch span{background:var(--bg);border-radius:8px;padding:2px 9px;font-size:12px}.ch .w2{color:var(--red)}
+.dup{font-size:12.5px;color:var(--red);margin:4px 0}.dup a{color:var(--pb);text-decoration:underline;cursor:pointer;margin-inline-end:8px;direction:ltr;unicode-bidi:isolate}
+.tw{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px;margin-top:8px}table{border-collapse:collapse;font-size:12px;width:100%}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--bg);position:sticky;top:0}
+.em{text-align:center;padding:36px 10px}.em b{display:block;font-size:17px;margin-bottom:6px}
+</style></head><body>
+<header><div class="w"><div class="top"><h1>مستكشف السجلات السريع</h1><span id="hs">…</span></div>
+<div class="sb"><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="رقم هوية أو اسم أو جوال…"><button class="go" id="go">بحث</button></div>
+<div class="fr"><span>في:</span><select id="fsel"></select></div>
+<nav id="tabs"><button class="on" data-t="search">البحث</button><button data-t="files">الملفات</button><button data-t="qual">الجودة</button><button data-t="links">الربط</button></nav></div></header>
+<main>
+<section class="s on" id="s-search">
+<div class="em card" id="empty" hidden><b>لا توجد بيانات بعد</b><span class="mut">أضف ملفات CSV من تبويب «الملفات»، وتُحفظ داخل التطبيق فلا تحتاج لإعادة رفعها.</span></div>
+<div class="rh"><span class="mut" id="st"></span><div class="row" style="margin:0"><button class="b2" id="deep" hidden>بحث شامل في كل الأعمدة</button><button class="b2" id="exp" hidden>تصدير CSV</button></div></div>
+<div id="res"></div><div class="row" style="justify-content:center"><button class="b1" id="more" hidden>عرض المزيد</button></div>
+</section>
+<section class="s" id="s-files">
+<div class="card" id="warn" hidden style="border-color:var(--red)"><b class="dg">⚠️ الصفحة مفتوحة من ملف على الجهاز</b><div class="mut">البيانات المحفوظة مرتبطة بعنوان الملف، وتضيع عند استبداله بنسخة جديدة. لحفظ دائم افتح الصفحة من رابط ثابت (https).</div></div>
+<label class="drop" id="drop"><input id="imp" type="file" accept=".csv,text/csv,.txt" multiple><b>📂 اختر ملفات CSV أو اسحبها هنا</b><div class="mut">تُحلَّل في الخلفية وتُفهرس وتُحفظ داخل المتصفح. ملايين السجلات مدعومة.</div></label>
+<label class="mut" style="display:block;margin:8px 2px"><input type="checkbox" id="all"> فهرسة كل الأعمدة (أبطأ وأكبر حجمًا، يفيد للبحث بأي عمود)</label>
+<div class="card" id="pg" hidden><div class="rh"><b id="pt"></b><span class="mut" id="pd"></span></div><div class="pgb"><i id="pb"></i></div></div>
+<p class="mut" id="stor"></p><div id="fl"></div><div id="pv"></div>
+</section>
+<section class="s" id="s-qual"><div id="ql"></div></section>
+<section class="s" id="s-links"><p class="mut">أعمدة مشتركة بالاسم بين الملفات. قياس التطابق يفحص عينة من القيم المفهرسة، وهو مؤشر وليس إثباتًا.</p><div id="lk"></div></section>
+</main>
+<script>
+function ENGINE(){
+const CH=2000,PG=32768,KEY=/هوي|جوال|هاتف|موبايل|محمول|كود|رمز|رقم|\bid\b|identity|phone|mobile|code|number/,NAME=/اسم|name|مستفيد|رب الاسر|زوج/,DUPK=/هوي|identity|\bid\b|جوال|هاتف|phone|mobile/,DIG=/^[0-9]{1,14}$/,SPL=/[\s,.\-_\/()]+/;
+const norm=s=>String(s==null?'':s).trim().toLowerCase().replace(/[\u0640\u064B-\u065F]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,' ');
+const enc=s=>Number(s.padEnd(14,'0'))*16+s.length,unenc=v=>String(Math.floor(v/16)).padStart(14,'0').slice(0,v%16);
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('csvx2',2);r.onupgradeneeded=()=>{for(const s of['meta','chunks','idx','src','kidx'])if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s)};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('أغلق التبويبات الأخرى المفتوحة لهذا التطبيق ثم أعد المحاولة'))});
+const wr=(db,s,it)=>new Promise((ok,no)=>{let t;try{t=db.transaction(s,'readwrite',{durability:'relaxed'})}catch(e){t=db.transaction(s,'readwrite')}const o=t.objectStore(s);for(const[k,v]of it)o.put(v,k);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error('فشلت الكتابة في التخزين (ربما المساحة ممتلئة)'))});
+const purge=(db,id)=>new Promise((ok,no)=>{const t=db.transaction(['meta','chunks','idx','src','kidx'],'readwrite'),R=IDBKeyRange.bound([id],[id,[]]);t.objectStore('meta').delete(id);t.objectStore('src').delete(id);for(const s of['chunks','idx','kidx'])t.objectStore(s).delete(R);t.oncomplete=ok;t.onerror=()=>no(t.error)});
+function splitQ(s,d){const o=[];let f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){f+='"';i++}else q=!q}else if(c===d&&!q){o.push(f);f=''}else f+=c}o.push(f);return o}
+function sortIdx(vals,n){let a=new Uint32Array(n),b=new Uint32Array(n);for(let i=0;i<n;i++)a[i]=i;const R=131072,cnt=new Uint32Array(R),D=[1,R,R*R];
+for(let p=0;p<3;p++){cnt.fill(0);const dv=D[p];for(let i=0;i<n;i++)cnt[Math.floor(vals[i]/dv)%R]++;let s=0;for(let k=0;k<R;k++){const c=cnt[k];cnt[k]=s;s+=c}
+for(let i=0;i<n;i++){const j=a[i];b[cnt[Math.floor(vals[j]/dv)%R]++]=j}const x=a;a=b;b=x}return a}
+async function run(file,id,post,all){
+const db=await openDB();if(file.size<=(30<<20))await wr(db,'src',[[id,file]]);
+const size=file.size,dec=new TextDecoder('utf-8'),SL=8<<20,t0=Date.now();
+let pos=0,carry='',hdr=null,dl=',',n=0,blank=0,short=0,rows=[],pm=new Map(),pmN=0,bn=0,lastI=0,filled,idxC=[],keyC=[],isKey=[],nc=0,seen={},dups={},dupV={},K={},lim=false,lp=0,first=true;
+const infl=[],qw=p=>{p.catch(()=>{});infl.push(p)},room=async()=>{while(infl.length>=4)await infl.shift()};
+const qc=s=>{let c=0,i=-1;while((i=s.indexOf('"',i+1))>=0)c++;return c};
+const add=(t,r)=>{const a=pm.get(t);if(a){if(a[a.length-1]!==r){a.push(r);pmN++}}else{pm.set(t,[r]);pmN++}};
+const addK=(i,s,r)=>{let k=K[i];if(!k)k=K[i]={v:new Float64Array(65536),r:new Uint32Array(65536),n:0};if(k.n===k.v.length){const nv=new Float64Array(k.n*2),nr=new Uint32Array(k.n*2);nv.set(k.v);nr.set(k.r);k.v=nv;k.r=nr}k.v[k.n]=enc(s);k.r[k.n++]=r};
+const prog=(ph,f)=>{const now=Date.now();if(f||now-lp>250){lp=now;post({t:'p',n,pos,size,sp:n/((now-t0)/1000||1),ph})}};
+async function flushRows(){if(!rows.length)return;const c=(n-rows.length)/CH|0,x=rows;rows=[];await room();qw(wr(db,'chunks',[[[id,c],x]]))}
+async function flushIdx(){if(!pm.size)return;const b=bn++,it=[];for(const[t,a]of pm)it.push([[id,t,b],Uint32Array.from(a)]);pm=new Map();pmN=0;lastI=n;it.sort((x,y)=>x[0][1]<y[0][1]?-1:x[0][1]>y[0][1]?1:0);
+for(let i=0;i<it.length;i+=40000){await room();qw(wr(db,'idx',it.slice(i,i+40000)))}}
+const onRow=t=>{
+if(!hdr){dl=[',',';','\t','|'].reduce((b,c)=>t.split(c).length>t.split(b).length?c:b,',');
+hdr=(t.indexOf('"')<0?t.split(dl):splitQ(t,dl)).map((h,i)=>h.trim()||'عمود '+(i+1));nc=hdr.length;filled=new Array(nc).fill(0);
+hdr.forEach((h,i)=>{const z=norm(h),k=KEY.test(z);if(k){keyC.push(i);isKey[i]=1}if(k||NAME.test(z)||all)idxC.push(i);if(DUPK.test(z)&&Object.keys(dups).length<3){seen[i]=new Set();dups[i]=0;dupV[i]=[]}});
+if(!idxC.length)for(let i=0;i<Math.min(3,nc);i++)idxC.push(i);return}
+if(!t)return;if(!t.replace(/[\s,;|\t]/g,'')){blank++;return}
+const c=t.indexOf('"')<0?t.split(dl):splitQ(t,dl);if(c.length<nc)short++;
+for(let i=0;i<nc;i++){const v=c[i]===undefined?'':c[i].trim();c[i]=v;if(v)filled[i]++}
+c.length=nc;const r=n++;
+for(let x=0;x<idxC.length;x++){const i=idxC[x],raw=c[i];if(!raw)continue;
+if(isKey[i]){let v=raw;if(!DIG.test(v)){v=norm(v).replace(/[\s\-.\/]/g,'');if(!v)continue}
+if(DIG.test(v))addK(i,v,r);else{add(v,r);const S=seen[i];if(S){if(S.has(v)){dups[i]++;if(dupV[i].length<12&&!dupV[i].includes(v))dupV[i].push(v)}else if(S.size<2e6)S.add(v);else lim=true}}}
+else{const v=norm(raw);if(!v)continue;for(const w of v.split(SPL))if(w.length>1)add(w,r)}}
+rows.push(c)};
+const rd=(a,b)=>file.slice(a,b).arrayBuffer();let nxt=rd(0,Math.min(SL,size));
+while(pos<size){
+const end=Math.min(pos+SL,size),buf=await nxt;if(end<size)nxt=rd(end,Math.min(end+SL,size));
+let txt=carry+dec.decode(buf,{stream:end<size});pos=end;
+if(first){txt=txt.replace(/^\uFEFF/,'');first=false}
+const L=txt.split('\n');carry=end<size?L.pop():'';let acc=null;
+for(let t of L){if(t.endsWith('\r'))t=t.slice(0,-1);
+if(acc!==null){acc+='\n'+t;if(qc(acc)%2)continue;t=acc;acc=null}else if(t.indexOf('"')>=0&&qc(t)%2){acc=t;continue}
+onRow(t);if(rows.length>=CH){await flushRows();if(pmN>=250000||n-lastI>=50000)await flushIdx();prog()}}
+if(acc!==null)carry=acc+'\n'+carry;prog()}
+if(carry){onRow(carry.endsWith('\r')?carry.slice(0,-1):carry)}
+if(!hdr)throw new Error('الملف فارغ');
+await flushRows();await flushIdx();prog('ترتيب الفهرس',1);
+const kc=[];
+for(const i of Object.keys(K)){const k=K[i];if(!k.n)continue;const o=sortIdx(k.v,k.n),pgs=Math.ceil(k.n/PG),dir=new Float64Array(pgs);
+if(dups[i]!==undefined){for(let j=1;j<k.n;j++){const v=k.v[o[j]];if(v===k.v[o[j-1]]){dups[i]++;if(dupV[i].length<12){const u=unenc(v);if(!dupV[i].includes(u))dupV[i].push(u)}}}}
+for(let p=0;p<pgs;p++){const s0=p*PG,L=Math.min(k.n,s0+PG)-s0,V=new Float64Array(L),R=new Uint32Array(L);for(let j=0;j<L;j++){const x=o[s0+j];V[j]=k.v[x];R[j]=k.r[x]}dir[p]=V[0];await room();qw(wr(db,'kidx',[[[id,+i,p],{v:V,r:R}]]))}
+kc.push({c:+i,pages:pgs,n:k.n,dir});K[i]=null}
+await Promise.all(infl);
+const meta={id,name:file.name,size,cols:hdr,rows:n,blank,short,filled,keyC,idxC,dups,dupV,lim,kc,at:Date.now(),ms:Date.now()-t0};
+await wr(db,'meta',[[id,meta]]);db.close();return meta}
+return{run,openDB,purge,norm,enc}}
+
+const E=ENGINE(),CHS=2000,LIM=20000,N=n=>(+n).toLocaleString('en'),$=i=>document.getElementById(i),
+esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+mk=s=>E.norm(s).replace(/[\s\-.\/]/g,''),
+rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+WSRC='const E=('+ENGINE+')();onmessage=async e=>{try{const m=await E.run(e.data.file,e.data.id,x=>postMessage(x),e.data.all);postMessage({t:"done",meta:m})}catch(r){postMessage({t:"err",m:String(r&&r.message||r)})}}';
+let db,D=[],cache=new Map(),kcache=new Map(),last=[],tk=0,W=60,tm;
+const st=(s,m)=>db.transaction(s,m||'readonly').objectStore(s);
+async function chunk(id,c){const k=id+':'+c;if(cache.has(k))return cache.get(k);const v=(await rq(st('chunks').get([id,c])))||[];cache.set(k,v);if(cache.size>40)cache.delete(cache.keys().next().value);return v}
+const getRow=async(d,n)=>(await chunk(d.id,n/CHS|0))[n%CHS];
+
+async function refresh(){
+D=(await rq(st('meta').getAll())).sort((a,b)=>b.at-a.at);cache.clear();kcache.clear();
+$('hs').textContent=D.length?N(D.reduce((a,d)=>a+d.rows,0))+' سجل • '+N(D.length)+' ملف':'لا بيانات';
+const cur=$('fsel').value;$('fsel').innerHTML='<option value="">كل الملفات</option>'+D.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');$('fsel').value=D.some(d=>d.id===cur)?cur:'';
+$('empty').hidden=D.length>0;rFiles();rQual();rLinks();
+if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(async e=>{let p='';try{p=navigator.storage.persisted?(await navigator.storage.persisted()?' • التخزين محمي من الحذف التلقائي':' • التخزين غير محمي من الحذف التلقائي'):''}catch(x){}$('stor').textContent='المساحة المستخدمة: '+N(e.usage/1048576|0)+' MB من '+(e.quota/1073741824).toFixed(1)+' GB'+p}).catch(()=>{})}
+
+/* ---------- البحث ---------- */
+function qt(s){const n=E.norm(s);if(/^[\d\s\-.\/]+$/.test(n)){const v=n.replace(/[\s\-.\/]/g,'');return v.length>=3?[v]:[]}return n.split(/[\s,.\-_\/()]+/).filter(t=>t.length>1)}
+async function kpage(d,c,p){const k=d.id+':'+c+':'+p;if(kcache.has(k))return kcache.get(k);const v=await rq(st('kidx').get([d.id,c,p]));kcache.set(k,v);if(kcache.size>48)kcache.delete(kcache.keys().next().value);return v}
+async function kpost(d,t,s,exact,cap){
+if(!d.kc||!/^\d{1,14}$/.test(t))return;
+const k=t.length,lo=Number(t.padEnd(14,'0'))*16,hi=Number(t.padEnd(14,'9'))*16+15;
+for(const kc of d.kc){const dir=kc.dir;let a=0,b=dir.length-1;if(dir[0]>=lo)a=0;else{while(a<b){const m=(a+b+1)>>1;if(dir[m]<lo)a=m;else b=m-1}}
+for(let p=a;p<dir.length&&dir[p]<=hi;p++){const pg=await kpage(d,kc.c,p);if(!pg)continue;const V=pg.v,R=pg.r;
+let x=0,y=V.length;while(x<y){const m=(x+y)>>1;if(V[m]<lo)x=m+1;else y=m}
+for(;x<V.length&&V[x]<=hi;x++){const l=V[x]%16;if(exact?l===k:l>=k){s.add(R[x]);if(s.size>=cap){s.capped=true;return}}}}}}
+async function post(d,t,cap){const ex=/^\d{8,}$/.test(t),s=new Set(),[a]=await Promise.all([rq(st('idx').getAll(IDBKeyRange.bound([d.id,t],[d.id,ex?t:t+'\uffff',[]]),3000)),kpost(d,t,s,false,cap||100000)]);for(const u of a)for(const x of u)s.add(x);return s}
+async function search(){
+const toks=qt($('q').value),my=++tk;
+if(!toks.length){$('res').innerHTML='';$('st').textContent='';$('more').hidden=$('deep').hidden=$('exp').hidden=true;return}
+const t0=performance.now(),fl=$('fsel').value,out=[];let total=0,part=false;
+await Promise.all(D.filter(d=>!fl||d.id===fl).map(async d=>{
+const ss=await Promise.all(toks.map(t=>post(d,t)));if(my!==tk)return;
+const ix=ss.filter(s=>s.size).sort((a,b)=>a.size-b.size),vr=toks.filter((t,i)=>!ss[i].size);if(!ix.length)return;if(ss.some(x=>x.capped))part=true;
+const c=[...ix[0]].filter(n=>ix.every(s=>s.has(n))).sort((a,b)=>a-b);
+if(!vr.length){for(const n of c.slice(0,W))out.push({d,n,c:await getRow(d,n)});total+=c.length;return}
+let i=0,cnt=0;for(;i<c.length&&(i<LIM||cnt<W);i++){const r=await getRow(d,c[i]),h=E.norm(r.join(' '));if(!vr.every(t=>h.includes(t)))continue;cnt++;if(cnt<=W)out.push({d,n:c[i],c:r})}
+total+=cnt;if(i<c.length)part=true}));
+if(my!==tk)return;
+out.sort((a,b)=>D.indexOf(a.d)-D.indexOf(b.d)||a.n-b.n);
+show(out,toks,N(total)+(part?'+':'')+' نتيجة • '+(performance.now()-t0).toFixed(0)+' م.ث',out.length<total||part)}
+function show(out,toks,msg,more){
+last=out;$('st').textContent=msg;$('more').hidden=!more;$('deep').hidden=false;$('exp').hidden=!out.length;
+$('res').innerHTML=out.map(r=>{const d=r.d,ti=d.idxC.find(i=>!d.keyC.includes(i)),t=r.c[ti===undefined?d.idxC[0]:ti];
+return`<article class="r"><div class="rh"><b>${esc(t||'—')}</b><span class="pill">${esc(d.name)}</span></div><dl>${d.cols.map((h,i)=>{const v=r.c[i];if(!v)return'';const hit=toks.some(x=>E.norm(v).includes(x));return`<div class="f${hit?' hit':''}"><dt>${esc(h)}</dt><dd>${esc(v)}</dd></div>`}).join('')}</dl></article>`}).join('')||'<div class="em card"><b>لا نتائج</b><span class="mut">جرّب كلمة أقصر، أو استخدم «بحث شامل» لفحص كل الأعمدة.</span></div>'}
+async function deep(){
+const q=E.norm($('q').value);if(!q)return;const my=++tk,fl=$('fsel').value,out=[];let sc=0;
+for(const d of D.filter(d=>!fl||d.id===fl)){
+await new Promise((ok,no)=>{const r=st('chunks').openCursor(IDBKeyRange.bound([d.id],[d.id,[]]));
+r.onsuccess=()=>{const c=r.result;if(!c||my!==tk||out.length>=200)return ok();const a=c.value,b=c.key[1]*CHS;
+for(let i=0;i<a.length;i++)if(E.norm(a[i].join(' ')).includes(q))out.push({d,n:b+i,c:a[i]});
+sc+=a.length;if((c.key[1]&7)===0)$('st').textContent='فحص شامل… '+N(sc)+' سجل • '+out.length+' نتيجة';c.continue()};r.onerror=()=>no(r.error)})}
+if(my===tk)show(out.slice(0,200),[q],'فحص شامل: '+N(sc)+' سجل • '+N(out.length)+(out.length>=200?'+':'')+' نتيجة',false)}
+function exportCsv(){
+const h=[...new Set(last.flatMap(r=>r.d.cols))],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const rows=last.map(r=>[r.d.name,...h.map(c=>{const i=r.d.cols.indexOf(c);return i<0?'':r.c[i]})]);
+save(new Blob(['\uFEFF'+[['الملف',...h],...rows].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'نتائج_البحث.csv')}
+function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
+/* ---------- الاستيراد ---------- */
+function prog(name,m){$('pg').hidden=false;$('pt').textContent=name;const p=m.pos/m.size*100;$('pb').style.width=p+'%';$('pd').textContent=(m.ph?m.ph+' • ':p<100?p.toFixed(0)+'% • ':'جارٍ إنهاء الفهرسة • ')+N(m.n)+' سجل • '+N(m.sp|0)+' سجل/ث'}
+async function importOne(f,all){
+const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+try{return await new Promise((ok,no)=>{let w;try{w=new Worker(URL.createObjectURL(new Blob([WSRC])))}catch(e){return no('nw')}
+w.onmessage=e=>{const m=e.data;if(m.t==='p')prog(f.name,m);else if(m.t==='done'){w.terminate();ok(m.meta)}else{w.terminate();no(new Error(m.m))}};
+w.onerror=()=>{w.terminate();no('nw')};w.postMessage({file:f,id,all})})}
+catch(e){await E.purge(db,id);if(e!=='nw')throw e;try{return await E.run(f,id,m=>prog(f.name,m),all)}catch(x){await E.purge(db,id);throw x}}}
+async function importAll(fs){fs=[...fs];if(!fs.length)return;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+for(const f of fs){try{await importOne(f,$('all').checked)}catch(e){alert('تعذر استيراد '+f.name+': '+(e.message||e))}}
+$('pg').hidden=true;$('imp').value='';await refresh()}
+
+/* ---------- الملفات والجودة والربط ---------- */
+function rFiles(){$('fl').innerHTML=D.map(d=>`<div class="card"><div class="rh"><b>${esc(d.name)}</b><span class="mut">${(d.size/1048576).toFixed(1)} MB</span></div><div class="mut">${N(d.rows)} سجل • ${d.cols.length} عمود<br>الأعمدة المفهرسة: ${d.idxC.map(i=>esc(d.cols[i])).join('، ')}</div><div class="row"><button class="b2" data-a="pv" data-i="${d.id}">معاينة</button><button class="b2" data-a="dl" data-i="${d.id}">تنزيل الأصل</button><button class="b2 dg" data-a="rm" data-i="${d.id}">حذف</button></div></div>`).join('')||'<p class="mut">لا ملفات بعد.</p>';$('pv').innerHTML=''}
+function rQual(){$('ql').innerHTML=D.map(d=>{const du=Object.entries(d.dups).filter(x=>x[1]);
+return`<div class="card"><b>${esc(d.name)}</b><div class="ch"><span>سجلات ${N(d.rows)}</span><span>فارغة ${N(d.blank)}</span><span class="${d.short?'w2':''}">ناقصة الأعمدة ${N(d.short)}</span><span>فُهرس في ${(d.ms/1000).toFixed(1)} ث</span></div>
+${du.map(([i,v])=>`<div class="dup">تكرار في «${esc(d.cols[i])}»: ${N(v)} قيمة مكررة${d.lim?' (فحص جزئي)':''} — أمثلة: ${d.dupV[i].map(x=>`<a data-q="${esc(x)}">${esc(x)}</a>`).join('')}</div>`).join('')||'<div class="mut" style="color:var(--grn)">لا تكرار في أعمدة الهوية والجوال.</div>'}
+<p class="mut" style="margin:8px 0 2px">اكتمال الأعمدة</p>${d.cols.map((h,i)=>{const p=d.rows?d.filled[i]/d.rows*100:0;return`<div class="bar"><span>${esc(h)}</span><i style="--p:${p}%"></i><em>${p.toFixed(0)}%</em></div>`}).join('')}</div>`}).join('')||'<p class="mut">أضف ملفات لعرض الجودة.</p>'}
+function rLinks(){let h='';
+for(let a=0;a<D.length;a++)for(let b=a+1;b<D.length;b++){const A=D[a],B=D[b],sh=[];
+A.cols.forEach((ca,i)=>{const j=B.cols.findIndex(cb=>mk(cb)===mk(ca));if(j>=0)sh.push([i,j])});if(!sh.length)continue;
+h+=`<div class="card"><b>${esc(A.name)} ⇄ ${esc(B.name)}</b>${sh.map(([i,j])=>`<div class="row"><span class="pill">${esc(A.cols[i])}</span>${A.keyC.includes(i)&&B.keyC.includes(j)?`<button class="b2" data-a="ov" data-i="${A.id}" data-j="${B.id}" data-c="${i}" data-k="${j}">قياس التطابق</button><span class="mut"></span>`:''}</div>`).join('')}</div>`}
+$('lk').innerHTML=h||'<p class="mut">لا أعمدة مشتركة. أضف ملفين أو أكثر بأعمدة متشابهة.</p>'}
+async function overlap(A,B,i,el){
+el.textContent='…';const v=[],nch=Math.ceil(A.rows/CHS),pk=Math.min(nch,10);
+for(let k=0;k<pk;k++){const ch=await chunk(A.id,Math.floor(k*nch/pk)),s=Math.max(1,ch.length/200|0);for(let r=0;r<ch.length;r+=s){const x=mk(ch[r][i]);if(x)v.push(x)}}
+let hit=0;for(const x of v){if(await rq(st('idx').count(IDBKeyRange.bound([B.id,x],[B.id,x,[]]))))hit++;else if(B.kc&&/^\d{1,14}$/.test(x)){const z=new Set();await kpost(B,x,z,true,1);if(z.size)hit++}}
+el.textContent=v.length?'تطابق '+(hit/v.length*100).toFixed(0)+'% من عينة '+N(v.length):'لا قيم'}
+
+/* ---------- الأحداث ---------- */
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id==='s-'+t))}
+document.addEventListener('click',async e=>{
+const t=e.target.closest('[data-t],[data-a],[data-q]');if(!t)return;
+if(t.dataset.t)return tab(t.dataset.t);
+if(t.dataset.q!==undefined){$('q').value=t.dataset.q;tab('search');W=60;return search()}
+const d=D.find(x=>x.id===t.dataset.i),a=t.dataset.a;
+if(a==='pv'){const c=(await chunk(d.id,0)).slice(0,25);$('pv').innerHTML=`<div class="card"><b>${esc(d.name)}</b><div class="tw"><table><thead><tr>${d.cols.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;$('pv').scrollIntoView({behavior:'smooth'})}
+else if(a==='dl'){const f=await rq(st('src').get(d.id));f?save(f,d.name):alert('لا توجد نسخة أصلية محفوظة.')}
+else if(a==='rm'){if(confirm('حذف «'+d.name+'» وفهرسها من التطبيق؟ لن يتأثر الملف الأصلي على جهازك.')){await E.purge(db,d.id);await refresh()}}
+else if(a==='ov'){overlap(d,D.find(x=>x.id===t.dataset.j),+t.dataset.c,t.nextElementSibling)}});
+$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{W=60;search()},140)};
+$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(tm);W=60;search()}};
+$('go').onclick=()=>{W=60;search()};$('fsel').onchange=()=>{W=60;search()};
+$('more').onclick=()=>{W*=3;search()};$('deep').onclick=deep;$('exp').onclick=exportCsv;
+$('imp').onchange=e=>importAll(e.target.files);
+const dz=$('drop');['dragover','dragenter'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('dr')}));
+['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('dr');if(v==='drop')importAll(e.dataTransfer.files)}));
+if(!/^https?:$/.test(location.protocol))$('warn').hidden=false;
+(async()=>{try{db=await E.openDB();await refresh();if(!D.length)tab('files');else $('q').focus()}catch(e){$('hs').textContent='التخزين المحلي غير متاح في هذا المتصفح'}})();
+</script></body></html>
